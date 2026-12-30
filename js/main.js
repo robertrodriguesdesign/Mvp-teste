@@ -562,3 +562,59 @@ document.querySelectorAll('[data-scroll-pin]').forEach((pin) => {
     Math.min(Math.max(-rect.top / (rect.height - vh), 0), 1)
   );
 });
+
+// ---- projetos · cartões 3D empilhados ----
+// O palco fica preso enquanto a pista rola. O cartão i entra de baixo entre
+// os progressos i-1 e i; os que já entraram recuam (escala, rotateX, brilho)
+// conforme novos cartões chegam por cima.
+(function () {
+  const secao = document.querySelector('[data-projetos]');
+  if (!secao) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const pista = secao.querySelector('.projetos__pista');
+  const cards = Array.from(secao.querySelectorAll('.projeto-card'));
+  const contador = secao.querySelector('[data-projetos-contador]');
+  if (cards.length < 2) return;
+
+  secao.style.setProperty('--projetos-n', String(cards.length));
+  secao.classList.add('is-empilhado');
+
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const rect = pista.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const total = rect.height - vh;
+    // progresso de 0 a (n-1): o primeiro cartão já começa no lugar
+    const p = Math.min(Math.max(-rect.top / total, 0), 1) * (cards.length - 1);
+    let ativo = 0;
+    cards.forEach((card, i) => {
+      const entrada = Math.min(Math.max(p - (i - 1), 0), 1); // 0 = fora (embaixo), 1 = no lugar
+      const profundidade = Math.max(p - i, 0); // quantos cartões já passaram por cima
+      if (entrada >= 0.5) ativo = i;
+      const y = i === 0 ? 0 : (1 - ease(entrada)) * 110; // em vh
+      const escala = 1 - Math.min(profundidade, 3) * 0.05;
+      const sobe = Math.min(profundidade, 3) * -28; // px: os de trás aparecem por cima
+      const gira = Math.min(profundidade, 1) * 6;
+      card.style.transform = `translate3d(0, calc(${y}vh + ${sobe}px), 0) scale(${escala}) rotateX(${gira}deg)`;
+      card.style.filter = profundidade > 0 ? `brightness(${1 - Math.min(profundidade, 2) * 0.22})` : '';
+      card.style.zIndex = String(i + 1);
+      // cartão fora da tela não recebe foco nem clique
+      const visivel = i === 0 || entrada > 0.02;
+      card.style.visibility = visivel ? 'visible' : 'hidden';
+    });
+    if (contador) contador.textContent = `${String(ativo + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();

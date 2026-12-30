@@ -80,6 +80,16 @@
   ],
   "redirects": [
     {
+      "source": "/trabalhos/brain",
+      "destination": "/trabalhos",
+      "permanent": true
+    },
+    {
+      "source": "/trabalhos/makers",
+      "destination": "/trabalhos",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

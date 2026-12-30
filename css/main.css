@@ -2328,3 +2328,136 @@ body.nav-menu-open { overflow: hidden; }
 
 /* CTAs de seção que levam às páginas internas são links, não botões. */
 a.eixo-col__cta, a.vertices__cta-btn, a.evidence__logos-cta, a.about__cta { text-decoration: none; text-align: center; }
+
+/* ============ PROJETOS · cartões 3D empilhados ============ */
+/* A seção é mais alta que a tela; o palco fica preso (sticky) e cada cartão
+   sobe por baixo do anterior conforme o scroll. Os de trás recuam em
+   profundidade (escala, rotateX e brilho). Sem JS ou com movimento
+   reduzido, vira uma lista vertical comum. */
+.projetos {
+  position: relative;
+  background: var(--fihan-surface-inverse);
+  border-bottom: 0.5px solid var(--fihan-accent-border);
+}
+.projetos__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px 80px;
+  padding: 140px var(--fihan-viewport-margin) 48px;
+}
+.projetos__heading {
+  flex: 1 1 480px;
+  margin: 0;
+  color: var(--fihan-text-primary);
+  font-family: var(--fihan-family-sans);
+  font-weight: var(--fihan-weight-regular);
+  font-size: clamp(1.75rem, 3.2vw, 48px);
+  line-height: 1.083;
+}
+.projetos__lede {
+  flex: 0 1 420px;
+  margin: 0;
+  color: var(--fihan-text-secondary);
+  font-family: var(--fihan-family-golos);
+  font-size: 19px;
+  line-height: 28px;
+}
+.projetos__pista { position: relative; }
+.projetos__palco {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 var(--fihan-viewport-margin) 140px;
+}
+
+.projeto-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  color: var(--fihan-text-primary);
+  text-decoration: none;
+  background: var(--fihan-surface-raised);
+  border: 0.5px solid var(--fihan-border-subtle);
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+.projeto-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+.projeto-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.2,.8,.2,1); }
+.projeto-card:hover .projeto-card__media img { transform: scale(1.03); }
+.projeto-card__corpo { display: flex; flex-direction: column; gap: 16px; padding: 28px 24px 24px; }
+.projeto-card__topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.projeto-card__num,
+.projeto-card__tag {
+  font-family: var(--fihan-family-mono);
+  font-weight: var(--fihan-weight-medium);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  color: var(--fihan-text-subtle);
+}
+.projeto-card__tag { display: inline-flex; align-items: center; gap: 8px; color: var(--fihan-text-secondary); }
+.projeto-card__tag::before { content: ""; width: 8px; height: 8px; background: var(--projeto-cor, var(--fihan-icon-brand)); }
+.projeto-card__nome {
+  margin: 0;
+  font-family: var(--fihan-family-sans);
+  font-weight: var(--fihan-weight-regular);
+  font-size: clamp(2rem, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.projeto-card__desc { margin: 0; color: var(--fihan-text-secondary); font-family: var(--fihan-family-golos); font-size: 17px; line-height: 26px; max-width: 46ch; }
+.projeto-card__dados { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 16px 0 0; border-top: 0.5px solid var(--fihan-border-subtle); list-style: none; }
+.projeto-card__dados li { display: flex; flex-direction: column; gap: 2px; font-family: var(--fihan-family-mono); font-size: 13px; line-height: 18px; color: var(--fihan-text-subtle); }
+.projeto-card__dados strong { font-weight: var(--fihan-weight-regular); font-size: 19px; line-height: 26px; color: var(--fihan-text-primary); }
+.projeto-card__cta { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; font-family: var(--fihan-family-mono); font-size: 16px; line-height: 22px; }
+.projeto-card__cta svg { width: 15px; height: 11px; transition: transform 200ms ease; }
+.projeto-card:hover .projeto-card__cta svg { transform: translateX(4px); }
+.projeto-card:focus-visible { outline: 2px solid var(--fihan-text-primary); outline-offset: 4px; }
+@media (min-width: 900px) {
+  .projeto-card { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .projeto-card__media { aspect-ratio: auto; min-height: 100%; }
+  .projeto-card__corpo { padding: 40px; }
+}
+
+/* modo empilhado (ligado pelo JS) */
+.projetos.is-empilhado .projetos__pista { height: calc(var(--projetos-n) * 85vh + 60vh); }
+.projetos.is-empilhado .projetos__palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: block;
+  padding: 0 var(--fihan-viewport-margin);
+  perspective: 1600px;
+}
+.projetos.is-empilhado .projeto-card {
+  position: absolute;
+  left: var(--fihan-viewport-margin);
+  right: var(--fihan-viewport-margin);
+  /* desce um pouco o centro para não ficar sob a navbar fixa */
+  top: calc(50% + 40px);
+  height: min(74vh, 640px);
+  margin-top: calc(min(74vh, 640px) / -2);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
+}
+.projetos.is-empilhado .projeto-card__media { aspect-ratio: auto; }
+@media (max-width: 899px) {
+  .projetos.is-empilhado .projeto-card { grid-template-rows: 42% 1fr; }
+  .projetos.is-empilhado .projeto-card__corpo { padding: 20px; gap: 10px; }
+  .projetos.is-empilhado .projeto-card__desc { font-size: 15px; line-height: 22px; }
+  .projetos.is-empilhado .projeto-card__dados { display: none; }
+}
+.projetos__contador {
+  position: absolute;
+  right: var(--fihan-viewport-margin);
+  bottom: 24px;
+  font-family: var(--fihan-family-mono);
+  font-size: 13px;
+  letter-spacing: 0.65px;
+  color: var(--fihan-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.projetos:not(.is-empilhado) .projetos__contador { display: none; }

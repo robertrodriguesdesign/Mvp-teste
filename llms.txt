@@ -29,12 +29,10 @@ Contato: wellington@fihan.com.br · WhatsApp +55 27 99728-9739
 ## Trabalhos
 
 - [Índice de trabalhos](https://fihan.com.br/trabalhos): os projetos desenvolvidos pela FIHAN.
-- [Routes](https://fihan.com.br/trabalhos/routes): marketplace de transfer, transporte escolar por assinatura e passeios, com Central do Motorista.
-- [Makers](https://fihan.com.br/trabalhos/makers): portfólio, orçamento e acompanhamento de projetos para filmmakers e fotógrafos freelancers.
-- [Ciclos System](https://fihan.com.br/trabalhos/ciclos-system): venda, estoque e crediário por QR Code para lojas de moda, calçados e semijoias.
-- [Brain](https://fihan.com.br/trabalhos/brain): terminal de consulta de preços de supermercado no celular do cliente.
-- [Auati](https://fihan.com.br/trabalhos/auati): UX e UI de uma plataforma de permuta de serviços entre profissionais.
-- [Zei](https://fihan.com.br/trabalhos/zei): aplicativo de lista de compras e comparação de preços com dados da comunidade.
+- [Routes](https://fihan.com.br/trabalhos/routes): marketplace que liga grupos a motoristas de van, ônibus e minivan, com Central do Motorista; transfer para eventos e Routes Turismo no ar.
+- [Zei](https://fihan.com.br/trabalhos/zei): lista de compras e comparação de preços de supermercado com preços confirmados pela comunidade.
+- [Ciclos](https://fihan.com.br/trabalhos/ciclos-system): estoque, venda e crediário por QR Code para o pequeno varejo (moda, semijoias e beleza).
+- [Auati](https://fihan.com.br/trabalhos/auati): jornada do usuário, diagnóstico estratégico, design system e especificação de um marketplace de permuta de serviços.
 
 ## A empresa
 
